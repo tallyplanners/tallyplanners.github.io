@@ -37,3 +37,4 @@
 @media print{.nav,.foot,.post>*:not(.calc),.rowbtns,.post-head{display:none}.calc{background:none}}
 .calc td input{min-width:92px}.calc td input[type=text]{min-width:140px}.calc td input[type=date]{min-width:150px}
 @media (max-width:640px){.calc{padding:20px 16px;margin-left:-8px;margin-right:-8px}.res strong{font-size:26px}}
+.env.sm{min-height:40px;font-size:12px}#y-grid{grid-template-columns:repeat(auto-fill,minmax(58px,1fr))}
