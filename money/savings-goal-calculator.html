@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Savings Goal Calculator: How Much to Save per Week or Month | TallyPlanners</title>
+<meta name="description" content="Find out how much to save each week or month to reach a goal by a date, or when you will reach it with a set deposit. Includes optional interest.">
+<link rel="canonical" href="https://tallyplanners.github.io/money/savings-goal-calculator.html">
+<meta property="og:title" content="Savings Goal Calculator: How Much to Save per Week or Month | TallyPlanners"><meta property="og:description" content="Find out how much to save each week or month to reach a goal by a date, or when you will reach it with a set deposit. Includes optional interest.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://tallyplanners.github.io/money/savings-goal-calculator.html"><meta name="theme-color" content="#faf9f5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141413'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-size='17' fill='%23faf9f5' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="money.css"><link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebPage", "name": "Savings Goal Calculator: How Much to Save per Week or Month | TallyPlanners", "description": "Find out how much to save each week or month to reach a goal by a date, or when you will reach it with a set deposit. Includes optional interest.", "url": "https://tallyplanners.github.io/money/savings-goal-calculator.html", "publisher": {"@type": "Organization", "name": "TallyPlanners"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate how much to save each month?", "acceptedAnswer": {"@type": "Answer", "text": "Subtract what you have from your goal and divide by the number of months left. The calculator also adds interest if your savings earn any."}}, {"@type": "Question", "name": "Does the calculator include interest?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if you enter a rate. It compounds at the same frequency as your deposits. Enter 0 for no interest."}}]}]</script>
+</head><body>
+<div class="wrap"><header class="nav">
+<a class="brand" href="index.html"><span class="brand-mark">T</span>TallyPlanners Money</a>
+<nav><a class="hide-s" href="52-week-savings-challenge.html">Savings challenges</a><a class="hide-s" href="debt-snowball-vs-avalanche-calculator.html">Debt</a><a href="index.html">All tools</a></nav>
+</header></div>
+<main class="read post">
+<div class="post-head"><a class="crumb" href="index.html"><i class="ph ph-arrow-left"></i> All money tools</a>
+<h1>Savings goal calculator</h1><p class="lede">Two questions, one tool: how much do I need to save, or when will I get there?</p><p class="meta">Saving · Updated December 2026</p></div>
+<div class="calc" id="t-goal"><h2 class="ct">Your goal</h2>
+<div class="fields"><label>I want to know<select id="g-mode"><option value="date">How much to save by a date</option><option value="pay">When I will reach it</option></select></label>
+<label>Goal amount<input id="g-goal" type="number" inputmode="decimal" value="5000" min="0"></label>
+<label>Saved already<input id="g-have" type="number" inputmode="decimal" value="500" min="0"></label>
+<label>Deposits<select id="g-freq"><option value="12" data-u="month">Monthly</option><option value="26" data-u="2 weeks">Every 2 weeks</option><option value="52" data-u="week">Weekly</option></select></label>
+<label class="g-by">Reach it by<input id="g-date" type="date"></label>
+<label class="g-pay" hidden>Deposit amount<input id="g-amt" type="number" inputmode="decimal" value="200" min="0"></label>
+<label>Interest rate % per year<input id="g-rate" type="number" inputmode="decimal" value="3" min="0" step="0.1"></label><label>Currency<select class="cur"><option value="$">$ dollar</option><option value="€">€ euro</option><option value="£">£ pound</option><option value="A$">A$</option><option value="C$">C$</option></select></label></div>
+<p class="big" id="g-out" aria-live="polite">–</p><p class="note" id="g-sub"></p></div>
+<h2>How to use it</h2>
+<p>Pick what you want to know. With <strong>"how much to save by a date"</strong>, enter the goal and the date and you get the deposit per month, fortnight or week. With <strong>"when will I reach it"</strong>, enter what you can afford and the tool gives you the date.</p>
+<p>The interest field is optional. Leave it at 0 for cash savings, or enter the rate of your savings account. The tool compounds it at the same frequency as your deposits, which is close to how most savings accounts work.</p>
+<h2>Example goals</h2>
+<div class="tablewrap"><table><thead><tr><th>Goal</th><th>Time</th><th>Per month</th><th>Per week</th></tr></thead><tbody>
+<tr><td>Holiday: 1,500</td><td>8 months</td><td>about 188</td><td>about 43</td></tr>
+<tr><td>Emergency fund: 6,000</td><td>2 years</td><td>250</td><td>about 58</td></tr>
+<tr><td>Car deposit: 3,000</td><td>1 year</td><td>250</td><td>about 58</td></tr>
+<tr><td>House deposit: 20,000</td><td>4 years</td><td>about 417</td><td>about 96</td></tr></tbody></table></div>
+<p class="note">Examples without interest. With 3% a year, the four-year goal needs about 30 less per month.</p>
+<h2>Making a goal you will hit</h2>
+<ul><li><strong>Make it specific.</strong> "Japan trip, 2,400, by September" works better than "save more".</li>
+<li><strong>Weekly beats monthly</strong> for many people: 58 a week feels smaller than 250 a month, and you see progress four times as often.</li>
+<li><strong>Split big goals</strong> into milestones of 10 or 25%. Celebrate each one.</li>
+<li><strong>Several goals at once?</strong> Use the <a href="sinking-funds-calculator.html">sinking funds calculator</a> to get one combined monthly amount.</li></ul>
+<section class="faq"><h2>Questions</h2><h3>How do I calculate how much to save each month?</h3><p>Subtract what you have from your goal and divide by the number of months left. The calculator also adds interest if your savings earn any.</p><h3>Does the calculator include interest?</h3><p>Yes, if you enter a rate. It compounds at the same frequency as your deposits. Enter 0 for no interest.</p></section>
+<div class="next"><span class="meta">More free tools</span><div class="cards" style="margin-top:16px"><a href="52-week-savings-challenge.html"><span>Savings challenge</span><b>52-week savings challenge: calculator and tracker</b><p>Pick your weekly step, see the yearly total, tick weeks off.</p></a><a href="sinking-funds-calculator.html"><span>Budgeting</span><b>Sinking funds calculator</b><p>Monthly and weekly amounts for every upcoming cost.</p></a><a href="emergency-fund-calculator.html"><span>Saving</span><b>Emergency fund calculator</b><p>Your 3 and 6 month targets and how long to reach them.</p></a></div></div>
+</main>
+<div class="wrap"><footer class="foot">
+<p>Every calculator on TallyPlanners Money runs in your browser. The numbers you type stay on your device and are never sent to us.</p>
+<p>These tools are for education and planning. They are not financial advice; check rates and terms with your bank or lender.</p>
+<p><a href="index.html">Money tools</a> · <a href="about.html">About</a> · <a href="../privacy.html">Privacy</a> · <a href="../index.html">Creator notes</a></p>
+</footer></div>
+<script src="money.js"></script>
+</body></html>
