@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>100 Envelope Challenge Tracker and Calculator (Free) | TallyPlanners</title>
+<meta name="description" content="Track the 100 envelope savings challenge online: tap each envelope as you fill it, draw a random one, or switch to the 50 envelope version. Totals update live.">
+<link rel="canonical" href="https://tallyplanners.github.io/money/100-envelope-challenge.html">
+<meta property="og:title" content="100 Envelope Challenge Tracker and Calculator (Free) | TallyPlanners"><meta property="og:description" content="Track the 100 envelope savings challenge online: tap each envelope as you fill it, draw a random one, or switch to the 50 envelope version. Totals update live.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://tallyplanners.github.io/money/100-envelope-challenge.html"><meta name="theme-color" content="#faf9f5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141413'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-size='17' fill='%23faf9f5' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="money.css"><link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebPage", "name": "100 Envelope Challenge Tracker and Calculator (Free) | TallyPlanners", "description": "Track the 100 envelope savings challenge online: tap each envelope as you fill it, draw a random one, or switch to the 50 envelope version. Totals update live.", "url": "https://tallyplanners.github.io/money/100-envelope-challenge.html", "publisher": {"@type": "Organization", "name": "TallyPlanners"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much do you save with the 100 envelope challenge?", "acceptedAnswer": {"@type": "Answer", "text": "5,050 in total, because the numbers 1 to 100 add up to 5,050. The 50 envelope version saves 1,275."}}, {"@type": "Question", "name": "How long does the 100 envelope challenge take?", "acceptedAnswer": {"@type": "Answer", "text": "100 days if you fill one envelope every day. Filling two a week takes about a year, which is more realistic for most budgets."}}, {"@type": "Question", "name": "Can I do the envelope challenge without cash?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Draw the envelope in the tracker and transfer the amount to a savings account instead of using paper envelopes."}}]}]</script>
+</head><body>
+<div class="wrap"><header class="nav">
+<a class="brand" href="index.html"><span class="brand-mark">T</span>TallyPlanners Money</a>
+<nav><a class="hide-s" href="52-week-savings-challenge.html">Savings challenges</a><a class="hide-s" href="debt-snowball-vs-avalanche-calculator.html">Debt</a><a href="index.html">All tools</a></nav>
+</header></div>
+<main class="read post">
+<div class="post-head"><a class="crumb" href="index.html"><i class="ph ph-arrow-left"></i> All money tools</a>
+<h1>100 envelope challenge tracker</h1><p class="lede">Tap an envelope when it is filled, or let the tracker pick today's at random. Works for 100, 50 or 25 envelopes.</p><p class="meta">Savings challenge · Updated December 2026</p></div>
+<div class="calc" id="t-env"><h2 class="ct">Your envelopes</h2>
+<div class="fields"><label>Version<select id="e-count"><option value="100">100 envelopes</option><option value="50">50 envelopes</option><option value="25">25 envelopes</option></select></label>
+<label>Multiply each envelope by<input id="e-mult" type="number" inputmode="decimal" value="1" min="0.1" step="0.5"></label><label>Currency<select class="cur"><option value="$">$ dollar</option><option value="€">€ euro</option><option value="£">£ pound</option><option value="A$">A$</option><option value="C$">C$</option></select></label></div>
+<div class="res"><div><span>Challenge total</span><strong id="e-total">–</strong></div><div><span>Saved so far</span><strong id="e-saved">–</strong></div><div><span>Left</span><strong id="e-left">–</strong></div></div>
+<div class="bar"><i id="e-bar"></i></div>
+<div class="rowbtns"><button type="button" id="e-random" class="btn small"><i class="ph ph-shuffle"></i> Pick today's envelope</button></div>
+<p id="e-pick" class="note" aria-live="polite"></p>
+<div class="grid-env" id="e-grid"></div></div>
+<h2>How the 100 envelope challenge works</h2>
+<p>Number 100 envelopes from 1 to 100. Each day (or each time you can), pick one at random and put that amount inside: envelope 37 means 37. When every envelope is full you have saved 5,050, because 1 + 2 + … + 100 = 5,050.</p>
+<p>The random draw is what makes it work. Some days you get envelope 4 and it costs nothing; on a good week you can take on envelope 96. It turns saving into a small game instead of a fixed bill.</p>
+<h2>Is 5,050 realistic? Pick your version</h2>
+<div class="tablewrap"><table><thead><tr><th>Version</th><th>Total</th><th>Daily pace</th><th>Twice a week</th></tr></thead><tbody>
+<tr><td>100 envelopes</td><td>5,050</td><td>100 days</td><td>about 50 weeks</td></tr>
+<tr><td>50 envelopes</td><td>1,275</td><td>50 days</td><td>25 weeks</td></tr>
+<tr><td>25 envelopes</td><td>325</td><td>25 days</td><td>about 3 months</td></tr>
+<tr><td>100 envelopes × 0.5</td><td>2,525</td><td>100 days</td><td>about 50 weeks</td></tr></tbody></table></div>
+<p>Done daily, the full challenge asks for an average of 50.50 a day, or about 1,500 a month, which is far more than most budgets can spare. Doing two envelopes a week over a year is gentler, about 100 a week. If that is still too much, use the multiplier: at 0.5 each envelope is worth half its number and the total drops to 2,525.</p>
+<h2>Cash or digital?</h2>
+<p>Real envelopes feel satisfying, and the cash stuffing community on social media loves them, but cash at home earns nothing and is easy to borrow from. A simple hybrid: draw the envelope here, then move that amount to a separate savings account and tap it off. You keep the game and the money earns interest.</p>
+<h2>Tips from people who finished</h2>
+<ul><li>Pull the big envelopes on payday and the small ones at the end of the month.</li>
+<li>Allow yourself to swap: if you draw 88 in a tight week, put it back and draw again, but never skip a week entirely.</li>
+<li>Decide what the money is for before you start. A target like an <a href="emergency-fund-calculator.html">emergency fund</a> keeps you going past envelope 60.</li></ul>
+<section class="faq"><h2>Questions</h2><h3>How much do you save with the 100 envelope challenge?</h3><p>5,050 in total, because the numbers 1 to 100 add up to 5,050. The 50 envelope version saves 1,275.</p><h3>How long does the 100 envelope challenge take?</h3><p>100 days if you fill one envelope every day. Filling two a week takes about a year, which is more realistic for most budgets.</p><h3>Can I do the envelope challenge without cash?</h3><p>Yes. Draw the envelope in the tracker and transfer the amount to a savings account instead of using paper envelopes.</p></section>
+<div class="next"><span class="meta">More free tools</span><div class="cards" style="margin-top:16px"><a href="52-week-savings-challenge.html"><span>Savings challenge</span><b>52-week savings challenge: calculator and tracker</b><p>Pick your weekly step, see the yearly total, tick weeks off.</p></a><a href="savings-goal-calculator.html"><span>Saving</span><b>Savings goal calculator</b><p>How much per week, or when you will reach your goal.</p></a><a href="emergency-fund-calculator.html"><span>Saving</span><b>Emergency fund calculator</b><p>Your 3 and 6 month targets and how long to reach them.</p></a></div></div>
+</main>
+<div class="wrap"><footer class="foot">
+<p>Every calculator on TallyPlanners Money runs in your browser. The numbers you type stay on your device and are never sent to us.</p>
+<p>These tools are for education and planning. They are not financial advice; check rates and terms with your bank or lender.</p>
+<p><a href="index.html">Money tools</a> · <a href="about.html">About</a> · <a href="../privacy.html">Privacy</a> · <a href="../index.html">Creator notes</a></p>
+</footer></div>
+<script src="money.js"></script>
+</body></html>

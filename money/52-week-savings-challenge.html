@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>52-Week Savings Challenge Calculator and Tracker (2027) | TallyPlanners</title>
+<meta name="description" content="Plan the 52-week money challenge your way: pick the starting amount, the weekly step and reverse mode, then tick off each week. Free, no sign-up.">
+<link rel="canonical" href="https://tallyplanners.github.io/money/52-week-savings-challenge.html">
+<meta property="og:title" content="52-Week Savings Challenge Calculator and Tracker (2027) | TallyPlanners"><meta property="og:description" content="Plan the 52-week money challenge your way: pick the starting amount, the weekly step and reverse mode, then tick off each week. Free, no sign-up.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://tallyplanners.github.io/money/52-week-savings-challenge.html"><meta name="theme-color" content="#faf9f5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141413'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-size='17' fill='%23faf9f5' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="money.css"><link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebPage", "name": "52-Week Savings Challenge Calculator and Tracker (2027) | TallyPlanners", "description": "Plan the 52-week money challenge your way: pick the starting amount, the weekly step and reverse mode, then tick off each week. Free, no sign-up.", "url": "https://tallyplanners.github.io/money/52-week-savings-challenge.html", "publisher": {"@type": "Organization", "name": "TallyPlanners"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much do you save with the 52-week challenge?", "acceptedAnswer": {"@type": "Answer", "text": "The classic version, starting at 1 and adding 1 each week, saves 1,378 in a year. Doubling every amount saves 2,756 and multiplying by five saves 6,890."}}, {"@type": "Question", "name": "Can I start the 52-week challenge in the middle of the year?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Week 1 is simply the week you begin. Set the start date in the calculator and the dates in your chart move with it."}}, {"@type": "Question", "name": "What is the reverse 52-week challenge?", "acceptedAnswer": {"@type": "Answer", "text": "You make the largest deposit first and the smallest last. It puts the big amounts in January instead of December, which is easier for most budgets."}}, {"@type": "Question", "name": "Is my progress saved?", "acceptedAnswer": {"@type": "Answer", "text": "Your ticks are stored in your own browser on this device. Clearing your browser data or using another device starts a fresh chart."}}]}]</script>
+</head><body>
+<div class="wrap"><header class="nav">
+<a class="brand" href="index.html"><span class="brand-mark">T</span>TallyPlanners Money</a>
+<nav><a class="hide-s" href="52-week-savings-challenge.html">Savings challenges</a><a class="hide-s" href="debt-snowball-vs-avalanche-calculator.html">Debt</a><a href="index.html">All tools</a></nav>
+</header></div>
+<main class="read post">
+<div class="post-head"><a class="crumb" href="index.html"><i class="ph ph-arrow-left"></i> All money tools</a>
+<h1>52-week savings challenge: calculator and tracker</h1><p class="lede">Set your own amounts, see your total for the year and tick off each week. Your progress saves on this device.</p><p class="meta">Savings challenge · Updated December 2026</p></div>
+<div class="calc" id="t-52"><h2 class="ct">Your challenge</h2>
+<div class="fields"><label>Week 1 amount<input id="w-start" type="number" inputmode="decimal" value="1" min="0" step="0.5"></label>
+<label>Add each week<input id="w-step" type="number" inputmode="decimal" value="1" min="0" step="0.5"></label>
+<label>Order<select id="w-mode"><option value="up">Classic (small first)</option><option value="rev">Reverse (big first)</option></select></label>
+<label>Start date<input id="w-date" type="date"></label><label>Currency<select class="cur"><option value="$">$ dollar</option><option value="€">€ euro</option><option value="£">£ pound</option><option value="A$">A$</option><option value="C$">C$</option></select></label></div>
+<div class="res"><div><span>Total after 52 weeks</span><strong id="w-total">–</strong></div><div><span>Saved so far</span><strong id="w-saved">–</strong></div><div><span>Still to go</span><strong id="w-left">–</strong></div></div>
+<div class="bar"><i id="w-bar"></i></div>
+<div class="scroll tablewrap"><table><thead><tr><th>Week</th><th>Date</th><th>Deposit</th></tr></thead><tbody id="w-rows"></tbody></table></div>
+<div class="rowbtns"><button type="button" class="btn ghost small" onclick="print()"><i class="ph ph-printer"></i> Print chart</button><button type="button" id="w-reset" class="btn ghost small">Clear ticks</button></div></div>
+<h2>How the 52-week challenge works</h2>
+<p>The classic version is simple: save 1 in week one, 2 in week two, 3 in week three, and keep adding one until week 52, when you put in 52. Because the amounts grow slowly, the first months feel easy, and by the end of the year you have 1,378 set aside without ever making one painful deposit.</p>
+<p>The calculator above lets you change both numbers. Starting at 5 and adding 5 each week gives you 6,890 in a year. Starting at 2 and adding 2 gives 2,756. The total always follows the same rule: 52 deposits that average the first and last week.</p>
+<div class="tablewrap"><table><thead><tr><th>Week 1 and step</th><th>Last week</th><th>Year total</th></tr></thead><tbody>
+<tr><td>1 and 1</td><td>52</td><td>1,378</td></tr><tr><td>2 and 2</td><td>104</td><td>2,756</td></tr><tr><td>5 and 5</td><td>260</td><td>6,890</td></tr><tr><td>10 and 0 (flat)</td><td>10</td><td>520</td></tr><tr><td>20 and 0 (flat)</td><td>20</td><td>1,040</td></tr></tbody></table></div>
+<h2>Classic or reverse?</h2>
+<p>The weak point of the classic challenge is December. Weeks 48 to 52 ask for the biggest deposits exactly when gifts and travel cost the most, and that is where most people quit. The reverse challenge flips the order: you start with the largest amount in January, when motivation is high and the holidays are paid off, and finish with tiny deposits in December.</p>
+<p>If your income is steady, reverse is usually the better choice. If you need a few weeks to build the habit first, start classic and move to a flat amount once the deposits pass what you can comfortably spare.</p>
+<h2>Five rules that make it stick</h2>
+<ol><li><strong>Separate account.</strong> Open a free savings account or a separate "space" in your banking app so the money is not sitting next to your spending.</li>
+<li><strong>Pick one day.</strong> Payday or the day after works best. Set a recurring reminder on your phone.</li>
+<li><strong>Automate if you can.</strong> Some banks let you schedule a growing transfer. If yours does not, a flat weekly transfer of the average (26.50 in the classic version) gives the same total.</li>
+<li><strong>Missed a week?</strong> Do not double up the next week if that hurts. Add the missed amount to a later, lighter week instead.</li>
+<li><strong>Give it a name.</strong> "Summer trip" or "Emergency fund" beats "savings". A clear goal is the reason you keep going in week 40.</li></ol>
+<h2>Where to keep the money</h2>
+<p>For a one-year goal, a high-yield or instant-access savings account is the safest home: you can reach the money but it still earns a little interest. Avoid investing money you plan to spend within a year, because markets can fall right before you need it.</p>
+<p>When the year is over, the habit is the real prize. Many people roll straight into a second year, or switch to a <a href="savings-goal-calculator.html">savings goal</a> with a fixed weekly amount.</p>
+<section class="faq"><h2>Questions</h2><h3>How much do you save with the 52-week challenge?</h3><p>The classic version, starting at 1 and adding 1 each week, saves 1,378 in a year. Doubling every amount saves 2,756 and multiplying by five saves 6,890.</p><h3>Can I start the 52-week challenge in the middle of the year?</h3><p>Yes. Week 1 is simply the week you begin. Set the start date in the calculator and the dates in your chart move with it.</p><h3>What is the reverse 52-week challenge?</h3><p>You make the largest deposit first and the smallest last. It puts the big amounts in January instead of December, which is easier for most budgets.</p><h3>Is my progress saved?</h3><p>Your ticks are stored in your own browser on this device. Clearing your browser data or using another device starts a fresh chart.</p></section>
+<div class="next"><span class="meta">More free tools</span><div class="cards" style="margin-top:16px"><a href="100-envelope-challenge.html"><span>Savings challenge</span><b>100 envelope challenge tracker</b><p>Tap envelopes as you fill them. 100, 50 or 25 versions.</p></a><a href="savings-goal-calculator.html"><span>Saving</span><b>Savings goal calculator</b><p>How much per week, or when you will reach your goal.</p></a><a href="sinking-funds-calculator.html"><span>Budgeting</span><b>Sinking funds calculator</b><p>Monthly and weekly amounts for every upcoming cost.</p></a></div></div>
+</main>
+<div class="wrap"><footer class="foot">
+<p>Every calculator on TallyPlanners Money runs in your browser. The numbers you type stay on your device and are never sent to us.</p>
+<p>These tools are for education and planning. They are not financial advice; check rates and terms with your bank or lender.</p>
+<p><a href="index.html">Money tools</a> · <a href="about.html">About</a> · <a href="../privacy.html">Privacy</a> · <a href="../index.html">Creator notes</a></p>
+</footer></div>
+<script src="money.js"></script>
+</body></html>
