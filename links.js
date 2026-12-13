@@ -2,7 +2,7 @@
    After you are approved in each affiliate program, paste your personal link
    between the quotes. Every button and link on the site updates by itself. */
 window.TP_LINKS = {
-  vidiq:      "https://vidiq.com/",            // pega aquí tu enlace de afiliado de vidIQ
+  vidiq:      "https://vidiq.com/tallyplanners", // enlace de afiliado de vidIQ (activo)
   tubebuddy:  "https://www.tubebuddy.com/",    // pega aquí tu enlace de afiliado de TubeBuddy
   elevenlabs: "https://elevenlabs.io/",        // pega aquí tu enlace de afiliado de ElevenLabs
   lite:       "https://payhip.com/b/UsObS",    // planner gratis (imán de emails)
