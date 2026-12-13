@@ -3,8 +3,8 @@
    between the quotes. Every button and link on the site updates by itself. */
 window.TP_LINKS = {
   vidiq:      "https://vidiq.com/tallyplanners", // enlace de afiliado de vidIQ (activo)
-  tubebuddy:  "https://www.tubebuddy.com/",    // pega aquí tu enlace de afiliado de TubeBuddy
-  elevenlabs: "https://elevenlabs.io/",        // pega aquí tu enlace de afiliado de ElevenLabs
+  tubebuddy:  "https://www.tubebuddy.com/",    // sin comisión: TubeBuddy no admite afiliados nuevos (dic 2026)
+  elevenlabs: "https://try.elevenlabs.io/d0dtsg2wlput", // enlace de afiliado de ElevenLabs (activo)
   lite:       "https://payhip.com/b/UsObS",    // planner gratis (imán de emails)
   planner:    "https://payhip.com/b/a05XB"     // planner completo
 };
@@ -13,7 +13,7 @@ document.querySelectorAll("a[data-aff]").forEach(function (a) {
   if (!url) return;
   a.href = url;
   a.target = "_blank";
-  var isAff = ["vidiq", "tubebuddy", "elevenlabs"].indexOf(a.dataset.aff) > -1;
+  var isAff = ["vidiq", "elevenlabs"].indexOf(a.dataset.aff) > -1;
   a.rel = isAff ? "sponsored noopener" : "noopener";
 });
 /* Quiet entrance, off when the visitor prefers reduced motion. */
