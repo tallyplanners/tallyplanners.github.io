@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hourly to Salary Calculator: Yearly, Monthly and Biweekly Pay | TallyPlanners</title>
+<meta name="description" content="Turn an hourly wage into yearly, monthly, biweekly and weekly pay, with overtime and an estimated take-home figure. Free and private.">
+<link rel="canonical" href="https://tallyplanners.github.io/money/hourly-to-salary-calculator.html">
+<meta property="og:title" content="Hourly to Salary Calculator: Yearly, Monthly and Biweekly Pay | TallyPlanners"><meta property="og:description" content="Turn an hourly wage into yearly, monthly, biweekly and weekly pay, with overtime and an estimated take-home figure. Free and private.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://tallyplanners.github.io/money/hourly-to-salary-calculator.html"><meta name="theme-color" content="#faf9f5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141413'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-size='17' fill='%23faf9f5' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="money.css"><link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebPage", "name": "Hourly to Salary Calculator: Yearly, Monthly and Biweekly Pay | TallyPlanners", "description": "Turn an hourly wage into yearly, monthly, biweekly and weekly pay, with overtime and an estimated take-home figure. Free and private.", "url": "https://tallyplanners.github.io/money/hourly-to-salary-calculator.html", "publisher": {"@type": "Organization", "name": "TallyPlanners"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I convert hourly to yearly salary?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply the hourly rate by hours per week and by paid weeks per year. At 40 hours and 52 weeks, that is the hourly rate times 2,080."}}, {"@type": "Question", "name": "How much is 20 an hour per year?", "acceptedAnswer": {"@type": "Answer", "text": "About 41,600 a year before tax for 40 hours a week, 52 weeks a year. That is about 3,467 a month or 1,600 every two weeks."}}, {"@type": "Question", "name": "Does the calculator include overtime?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Enter your usual overtime hours per week and they are paid at 1.5 times your rate."}}]}]</script>
+</head><body>
+<div class="wrap"><header class="nav">
+<a class="brand" href="index.html"><span class="brand-mark">T</span>TallyPlanners Money</a>
+<nav><a class="hide-s" href="52-week-savings-challenge.html">Savings challenges</a><a class="hide-s" href="debt-snowball-vs-avalanche-calculator.html">Debt</a><a href="index.html">All tools</a></nav>
+</header></div>
+<main class="read post">
+<div class="post-head"><a class="crumb" href="index.html"><i class="ph ph-arrow-left"></i> All money tools</a>
+<h1>Hourly to salary calculator</h1><p class="lede">Enter your hourly rate and usual hours. See what it adds up to per year, month, paycheck and week.</p><p class="meta">Income · Updated December 2026</p></div>
+<div class="calc" id="t-hourly"><h2 class="ct">Your pay</h2>
+<div class="fields"><label>Hourly rate<input id="s-rate" type="number" inputmode="decimal" value="20" min="0" step="0.25"></label>
+<label>Hours per week<input id="s-hours" type="number" inputmode="decimal" value="40" min="0"></label>
+<label>Paid weeks per year<input id="s-weeks" type="number" value="52" min="1" max="52"></label>
+<label>Overtime hours per week (×1.5)<input id="s-ot" type="number" inputmode="decimal" value="0" min="0"></label>
+<label>Estimated tax and deductions %<input id="s-tax" type="number" inputmode="decimal" value="20" min="0" max="80"></label><label>Currency<select class="cur"><option value="$">$ dollar</option><option value="€">€ euro</option><option value="£">£ pound</option><option value="A$">A$</option><option value="C$">C$</option></select></label></div>
+<div class="res"><div><span>Per year</span><strong id="s-year">–</strong></div><div><span>Per month</span><strong id="s-month">–</strong></div><div><span>Every 2 weeks</span><strong id="s-bi">–</strong></div><div><span>Per week</span><strong id="s-week">–</strong></div></div>
+<p class="note">Per working day: <b id="s-day"></b> · Estimated take-home: <b id="s-net"></b></p></div>
+<h2>The quick rule</h2>
+<p>For a full-time job of 40 hours a week, 52 weeks a year, multiply the hourly rate by 2,080 to get the yearly salary. A shortcut many people use: double the hourly rate and add three zeros. 20 an hour is about 41,600 a year; 25 an hour is 52,000.</p>
+<div class="tablewrap"><table><thead><tr><th>Hourly</th><th>Yearly (2,080 h)</th><th>Monthly</th><th>Biweekly</th></tr></thead><tbody>
+<tr><td>15</td><td>31,200</td><td>2,600</td><td>1,200</td></tr>
+<tr><td>18</td><td>37,440</td><td>3,120</td><td>1,440</td></tr>
+<tr><td>20</td><td>41,600</td><td>3,467</td><td>1,600</td></tr>
+<tr><td>25</td><td>52,000</td><td>4,333</td><td>2,000</td></tr>
+<tr><td>30</td><td>62,400</td><td>5,200</td><td>2,400</td></tr></tbody></table></div>
+<h2>Unpaid time off and part-time hours</h2>
+<p>If you are not paid for holidays or vacation, lower the paid weeks. Two unpaid weeks means 50 weeks and 2,000 hours a year. For part-time work, enter your real weekly hours: 25 hours at 18 an hour is 23,400 a year.</p>
+<h2>Gross vs take-home</h2>
+<p>The salary figures are gross, before tax. What reaches your account depends on your country, tax code, pension and benefits. The take-home line uses the percentage you enter as a rough estimate; check a payslip for your real figure. Then build your spending plan on the take-home number with the <a href="50-30-20-budget-calculator.html">50/30/20 budget calculator</a>.</p>
+<h2>Comparing two job offers</h2>
+<p>Run the calculator for each offer, then add what is not in the hourly rate: overtime, commute cost and time, paid leave, pension matching and health cover. A slightly lower rate with paid holidays and a short commute often wins.</p>
+<section class="faq"><h2>Questions</h2><h3>How do I convert hourly to yearly salary?</h3><p>Multiply the hourly rate by hours per week and by paid weeks per year. At 40 hours and 52 weeks, that is the hourly rate times 2,080.</p><h3>How much is 20 an hour per year?</h3><p>About 41,600 a year before tax for 40 hours a week, 52 weeks a year. That is about 3,467 a month or 1,600 every two weeks.</p><h3>Does the calculator include overtime?</h3><p>Yes. Enter your usual overtime hours per week and they are paid at 1.5 times your rate.</p></section>
+<div class="next"><span class="meta">More free tools</span><div class="cards" style="margin-top:16px"><a href="50-30-20-budget-calculator.html"><span>Budgeting</span><b>50/30/20 budget calculator</b><p>Needs, wants and savings from your take-home pay.</p></a><a href="three-paycheck-months.html"><span>Budgeting</span><b>Three-paycheck months in 2027</b><p>Which months bring an extra biweekly check.</p></a><a href="savings-goal-calculator.html"><span>Saving</span><b>Savings goal calculator</b><p>How much per week, or when you will reach your goal.</p></a></div></div>
+</main>
+<div class="wrap"><footer class="foot">
+<p>Every calculator on TallyPlanners Money runs in your browser. The numbers you type stay on your device and are never sent to us.</p>
+<p>These tools are for education and planning. They are not financial advice; check rates and terms with your bank or lender.</p>
+<p><a href="index.html">Money tools</a> · <a href="about.html">About</a> · <a href="../privacy.html">Privacy</a> · <a href="../index.html">Creator notes</a></p>
+</footer></div>
+<script src="money.js"></script>
+</body></html>
