@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compound Interest Calculator with Monthly Deposits | TallyPlanners</title>
+<meta name="description" content="See how savings grow with compound interest and monthly deposits: final balance, money put in, interest earned and a year-by-year table. Includes the rule of 72.">
+<link rel="canonical" href="https://tallyplanners.github.io/money/compound-interest-calculator.html">
+<meta property="og:title" content="Compound Interest Calculator with Monthly Deposits | TallyPlanners"><meta property="og:description" content="See how savings grow with compound interest and monthly deposits: final balance, money put in, interest earned and a year-by-year table. Includes the rule of 72.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://tallyplanners.github.io/money/compound-interest-calculator.html"><meta name="theme-color" content="#faf9f5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141413'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-size='17' fill='%23faf9f5' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="money.css"><link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebPage", "name": "Compound Interest Calculator with Monthly Deposits | TallyPlanners", "description": "See how savings grow with compound interest and monthly deposits: final balance, money put in, interest earned and a year-by-year table. Includes the rule of 72.", "url": "https://tallyplanners.github.io/money/compound-interest-calculator.html", "publisher": {"@type": "Organization", "name": "TallyPlanners"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is compound interest calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Each period, interest is added to the balance, and the next period's interest is calculated on that larger balance. This calculator compounds monthly."}}, {"@type": "Question", "name": "What is the rule of 72?", "acceptedAnswer": {"@type": "Answer", "text": "A shortcut: 72 divided by the yearly interest rate gives roughly the number of years for money to double."}}, {"@type": "Question", "name": "Does it include taxes or inflation?", "acceptedAnswer": {"@type": "Answer", "text": "No. Results are before tax, fees and inflation. Lower the rate to approximate those effects."}}]}]</script>
+</head><body>
+<div class="wrap"><header class="nav">
+<a class="brand" href="index.html"><span class="brand-mark">T</span>TallyPlanners Money</a>
+<nav><a class="hide-s" href="52-week-savings-challenge.html">Savings challenges</a><a class="hide-s" href="debt-snowball-vs-avalanche-calculator.html">Debt</a><a href="index.html">All tools</a></nav>
+</header></div>
+<main class="read post">
+<div class="post-head"><a class="crumb" href="index.html"><i class="ph ph-arrow-left"></i> All money tools</a>
+<h1>Compound interest calculator</h1><p class="lede">Start amount, monthly deposit, rate and years. Watch the interest start doing some of the work.</p><p class="meta">Saving · Updated December 2026</p></div>
+<div class="calc" id="t-ci"><h2 class="ct">Your savings</h2>
+<div class="fields"><label>Starting amount<input id="i-start" type="number" inputmode="decimal" value="1000" min="0"></label>
+<label>Monthly deposit<input id="i-month" type="number" inputmode="decimal" value="100" min="0"></label>
+<label>Interest rate % per year<input id="i-rate" type="number" inputmode="decimal" value="4" min="0" step="0.1"></label>
+<label>Years<input id="i-years" type="number" value="10" min="1" max="80"></label><label>Currency<select class="cur"><option value="$">$ dollar</option><option value="€">€ euro</option><option value="£">£ pound</option><option value="A$">A$</option><option value="C$">C$</option></select></label></div>
+<div class="res"><div><span>Final balance</span><strong id="i-end">–</strong></div><div><span>You put in</span><strong id="i-put">–</strong></div><div><span>Interest earned</span><strong id="i-int">–</strong></div></div>
+<p class="note" id="i-72"></p>
+<div class="scroll tablewrap"><table><thead><tr><th>Year</th><th>Deposits</th><th>Interest</th><th>Balance</th></tr></thead><tbody id="i-rows"></tbody></table></div></div>
+<h2>What compound interest means</h2>
+<p>Simple interest pays you only on the money you put in. Compound interest also pays you on the interest you have already earned. In the first years the difference is small. Over a decade or more it becomes the main source of growth, which is why starting early matters more than starting big.</p>
+<p>Example: 1,000 to start, 100 a month, 4% a year. After 10 years you have put in 13,000 and the balance is roughly 16,200. After 30 years you have put in 37,000 and the balance is close to 73,000: more than half of it is interest.</p>
+<h2>The rule of 72</h2>
+<p>Divide 72 by the yearly interest rate to estimate how many years it takes for money to double. At 4% that is about 18 years; at 6%, 12 years; at 8%, 9 years. The calculator shows this for the rate you enter.</p>
+<h2>Where the rate comes from</h2>
+<ul><li><strong>Savings accounts:</strong> a known rate that can change. Good for an <a href="emergency-fund-calculator.html">emergency fund</a> and goals under a few years.</li>
+<li><strong>Investments:</strong> returns vary from year to year and can be negative. Long-term averages are only a guide, not a promise.</li>
+<li><strong>Inflation:</strong> rising prices reduce what the final balance can buy. Subtracting expected inflation from the rate gives a rough real-terms picture.</li></ul>
+<h2>How the calculator works</h2>
+<p>Interest is compounded monthly at the yearly rate divided by 12, and the deposit is added at the end of each month. Tax and fees are not included. To plan a specific target instead, use the <a href="savings-goal-calculator.html">savings goal calculator</a>.</p>
+<section class="faq"><h2>Questions</h2><h3>How is compound interest calculated?</h3><p>Each period, interest is added to the balance, and the next period&#x27;s interest is calculated on that larger balance. This calculator compounds monthly.</p><h3>What is the rule of 72?</h3><p>A shortcut: 72 divided by the yearly interest rate gives roughly the number of years for money to double.</p><h3>Does it include taxes or inflation?</h3><p>No. Results are before tax, fees and inflation. Lower the rate to approximate those effects.</p></section>
+<div class="next"><span class="meta">More free tools</span><div class="cards" style="margin-top:16px"><a href="savings-goal-calculator.html"><span>Saving</span><b>Savings goal calculator</b><p>How much per week, or when you will reach your goal.</p></a><a href="net-worth-calculator.html"><span>Saving</span><b>Net worth calculator</b><p>What you own minus what you owe, updated monthly.</p></a><a href="emergency-fund-calculator.html"><span>Saving</span><b>Emergency fund calculator</b><p>Your 3 and 6 month targets and how long to reach them.</p></a></div></div>
+</main>
+<div class="wrap"><footer class="foot">
+<p>Every calculator on TallyPlanners Money runs in your browser. The numbers you type stay on your device and are never sent to us.</p>
+<p>These tools are for education and planning. They are not financial advice; check rates and terms with your bank or lender.</p>
+<p><a href="index.html">Money tools</a> · <a href="about.html">About</a> · <a href="../privacy.html">Privacy</a> · <a href="../index.html">Creator notes</a></p>
+</footer></div>
+<script src="money.js"></script>
+</body></html>

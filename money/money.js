@@ -382,4 +382,82 @@
     [{ k: "n", label: "Asset", type: "text", def: "Asset" }, { k: "a", label: "Value", def: 0 }], function (d) { nwA = d; nwUpdate(); });
   rowsTool("#t-nwl", "nwl", [{ n: "Car loan", a: 7800 }, { n: "Credit cards", a: 1900 }, { n: "Student loans", a: 18000 }],
     [{ k: "n", label: "Debt", type: "text", def: "Debt" }, { k: "a", label: "Balance", def: 0 }], function (d) { nwL = d; nwUpdate(); });
+  /* hourly to salary */
+  var hs = $("#t-hourly");
+  if (hs) bind(hs, function () {
+    var rate = num($("#s-rate")), hrs = num($("#s-hours")), wks = num($("#s-weeks")), tax = num($("#s-tax")) / 100, ot = num($("#s-ot"));
+    var year = rate * hrs * wks + rate * 1.5 * ot * wks, net = year * (1 - tax);
+    $("#s-year").textContent = fmt(year, 0); $("#s-month").textContent = fmt(year / 12, 0);
+    $("#s-bi").textContent = fmt(year / 26, 0); $("#s-week").textContent = fmt(year / 52, 0);
+    $("#s-net").textContent = fmt(net, 0) + " a year, " + fmt(net / 12, 0) + " a month";
+    $("#s-day").textContent = fmt(rate * hrs / 5, 0);
+  });
+
+  /* compound interest */
+  var ci = $("#t-ci");
+  if (ci) bind(ci, function () {
+    var p = num($("#i-start")), m = num($("#i-month")), r = num($("#i-rate")) / 100, y = Math.min(80, Math.round(num($("#i-years"))));
+    var bal = p, put = p, rows = "";
+    for (var k = 1; k <= y; k++) {
+      for (var j = 0; j < 12; j++) { bal = bal * (1 + r / 12) + m; put += m; }
+      if (k <= 10 || k % 5 === 0 || k === y) rows += "<tr><td>Year " + k + "</td><td>" + fmt(put, 0) + "</td><td>" + fmt(bal - put, 0) + "</td><td>" + fmt(bal, 0) + "</td></tr>";
+    }
+    $("#i-end").textContent = fmt(bal, 0); $("#i-put").textContent = fmt(put, 0); $("#i-int").textContent = fmt(bal - put, 0);
+    $("#i-rows").innerHTML = rows;
+    $("#i-72").textContent = r > 0 ? "At " + (r * 100).toFixed(1) + "%, money doubles in about " + (72 / (r * 100)).toFixed(1) + " years (rule of 72)." : "";
+  });
+
+  /* tick tables: $5 challenge and biweekly challenge */
+  function tickTable(id, key, build) {
+    var root = $(id); if (!root) return;
+    $$("input[type=date]", root).forEach(function (d) { if (!d.value) d.value = new Date().toISOString().slice(0, 10); });
+    var f = function () {
+      var done = store.get(key, {}), list = build(), rows = "", saved = 0, total = 0;
+      list.forEach(function (it, i) {
+        var n = i + 1; total += it.a; if (done[n]) saved += it.a;
+        rows += "<tr" + (done[n] ? ' class="ok"' : "") + "><td><label><input type=checkbox data-t='" + n + "'" + (done[n] ? " checked" : "") + "> " + it.l + "</label></td><td>" + it.d + "</td><td>" + fmt(it.a, 2) + "</td></tr>";
+      });
+      $(".t-rows", root).innerHTML = rows;
+      $(".t-total", root).textContent = fmt(total, 2); $(".t-saved", root).textContent = fmt(saved, 2); $(".t-left", root).textContent = fmt(total - saved, 2);
+      $(".bar i", root).style.width = (total ? saved / total * 100 : 0) + "%";
+      $$(".t-rows input", root).forEach(function (c) { c.addEventListener("change", function () { done[c.dataset.t] = c.checked; store.set(key, done); f(); }); });
+    };
+    $(".t-reset", root).addEventListener("click", function () { store.set(key, {}); f(); });
+    bind(root, f);
+  }
+  tickTable("#t-five", "five", function () {
+    var n = Math.max(1, Math.min(365, parseInt($("#v-count").value, 10) || 52)), den = num($("#v-den")) || 5, per = $("#v-per").value;
+    var d0 = new Date($("#v-date").value + "T12:00:00"), step = per === "week" ? 7 : 1, out = [];
+    for (var i = 0; i < n; i++) out.push({ l: (per === "week" ? "Week " : "Day ") + (i + 1), d: dateStr(new Date(d0.getTime() + i * step * 864e5)), a: den });
+    return out;
+  });
+  tickTable("#t-bi", "biw", function () {
+    var start = num($("#b2-start")), step = num($("#b2-step")), d0 = new Date($("#b2-date").value + "T12:00:00"), out = [];
+    for (var i = 0; i < 26; i++) out.push({ l: "Payday " + (i + 1), d: dateStr(new Date(d0.getTime() + i * 14 * 864e5)), a: start + step * i });
+    return out;
+  });
+
+  /* Christmas savings */
+  var xm = $("#t-xmas");
+  if (xm) bind(xm, function () {
+    var yr = parseInt($("#c2-year").value, 10), people = num($("#c2-people")), gift = num($("#c2-gift")), extra = num($("#c2-extra")), have = num($("#c2-have"));
+    var total = people * gift + extra, need = Math.max(0, total - have), due = new Date(yr + "-12-01T12:00:00"), now = new Date();
+    var wks = Math.max(1, (due - now) / (7 * 864e5)), mos = Math.max(1, (due - now) / (30.437 * 864e5));
+    $("#c2-total").textContent = fmt(total, 0); $("#c2-need").textContent = fmt(need, 0);
+    $("#c2-week").textContent = fmt(need / wks, 2); $("#c2-month").textContent = fmt(need / mos, 2); $("#c2-check").textContent = fmt(need / Math.max(1, wks / 2), 2);
+    $("#c2-left").textContent = Math.round(wks) + " weeks until December 1, " + yr;
+  });
+
+  /* credit utilization */
+  rowsTool("#t-util", "util", [{ n: "Card A", b: 450, l: 2000 }, { n: "Card B", b: 1200, l: 3000 }, { n: "Store card", b: 0, l: 800 }],
+    [{ k: "n", label: "Card", type: "text", def: "Card" }, { k: "b", label: "Balance", def: 0 }, { k: "l", label: "Credit limit", def: 1000 }],
+    function (data) {
+      var b = 0, l = 0, worst = 0, out = "";
+      data.forEach(function (r) { var bb = parseFloat(r.b) || 0, ll = parseFloat(r.l) || 0; b += bb; l += ll; var u = ll ? bb / ll * 100 : 0; worst = Math.max(worst, u); out += "<li>" + esc(r.n || "Card") + ": " + u.toFixed(0) + "%</li>"; });
+      var u = l ? b / l * 100 : 0;
+      $("#u-total").textContent = u.toFixed(1) + "%"; $("#u-worst").textContent = worst.toFixed(0) + "%";
+      $("#u-30").textContent = fmt(Math.max(0, b - l * 0.3), 0); $("#u-10").textContent = fmt(Math.max(0, b - l * 0.1), 0);
+      $("#u-list").innerHTML = out;
+      $("#u-band").textContent = u < 10 ? "Excellent: under 10%." : u < 30 ? "Good: under 30%." : u < 50 ? "Fair: try to get under 30%." : "High: paying this down could help your score.";
+    });
 })();
