@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freelance Desk · Northlane Studio</title>
+<meta name="description" content="A private, offline dashboard for freelancers: clients, invoices, expenses and a monthly income goal. One HTML file, no account, data stays in your browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<style>
+:root{
+  --ink:#1B2A41;--ink2:#4A5A72;--ink3:#5B6B82;--line:rgba(27,42,65,.09);
+  --glass:rgba(255,255,255,.62);--glass2:rgba(255,255,255,.82);
+  --blue:#2F6FEB;--green:#1E8E5A;--amber:#B26A00;--grey:#7A8699;
+  --r1:4px;--r2:8px;--r3:16px;--ease:cubic-bezier(.25,.1,.25,1);
+}
+*{box-sizing:border-box;margin:0}
+::selection{background:#CFE0FF}
+html{font-family:Nunito,system-ui,sans-serif;color:var(--ink);font-size:15px}
+body{min-height:100vh;background:linear-gradient(160deg,#DDE9FB 0%,#EEF1FB 45%,#FBE6D6 100%);background-attachment:fixed;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:48px 48px;mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 70%)}
+.orb{position:fixed;width:420px;height:420px;border-radius:50%;filter:blur(8px);opacity:.55;pointer-events:none;
+  background:radial-gradient(circle at 30% 30%,#fff,#BFD5FF 35%,#F7C9B0 70%,transparent 72%);right:-120px;top:-140px}
+.mono{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--ink3);letter-spacing:0}
+.num{font-variant-numeric:tabular-nums}
+.app{position:relative;display:grid;grid-template-columns:220px 1fr;gap:16px;max-width:1280px;margin:0 auto;padding:16px}
+.card{background:var(--glass);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);
+  border:1px solid rgba(255,255,255,.8);border-radius:var(--r3);box-shadow:inset 0 1px 0 #fff,inset 0 -6px 14px rgba(27,42,65,.04)}
+aside{padding:16px;height:calc(100vh - 32px);position:sticky;top:16px;display:flex;flex-direction:column;gap:4px}
+.brand{display:flex;align-items:center;gap:8px;padding:4px 8px 16px;font-weight:600}
+.brand i{font-size:20px;color:var(--blue)}
+.nav{display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:var(--r2);color:var(--ink2);cursor:pointer;border:0;background:none;font:inherit;width:100%;text-align:left;transition:background .2s var(--ease),transform .15s}
+.nav i{font-size:16px}.nav:hover{background:rgba(255,255,255,.6)}.nav:active{transform:scale(.97)}
+.nav[aria-current=true]{background:var(--glass2);color:var(--ink);box-shadow:0 1px 2px rgba(27,42,65,.06)}
+.nav .dot{margin-left:auto;width:6px;height:6px;border-radius:50%;background:var(--ink);opacity:0;transition:opacity .2s}
+.nav:hover .dot{opacity:.35}
+.side-foot{margin-top:auto;padding:12px;font-size:13px;color:var(--ink3);display:flex;flex-direction:column;gap:8px}
+.live{display:flex;align-items:center;gap:6px}.live b{width:7px;height:7px;border-radius:50%;background:var(--green)}
+main{display:flex;flex-direction:column;gap:16px;min-width:0}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px}
+h1{font-size:28px;font-weight:500;letter-spacing:-.02em}
+h1 span{color:var(--ink3)}
+h2{font-size:17px;font-weight:600}
+.sub{color:var(--ink3);font-size:13px;margin-top:2px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;border:0;font:inherit;font-weight:600;cursor:pointer;
+  color:#fff;background:linear-gradient(180deg,#5B91FF,#2F6FEB);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 6px 14px rgba(47,111,235,.25);transition:transform .15s,box-shadow .2s}
+.btn:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 18px rgba(47,111,235,.32)}.btn:active{transform:scale(.97)}
+.btn.ghost{color:var(--ink);background:var(--glass2);box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(27,42,65,.08)}
+.kbd{font-family:"JetBrains Mono",monospace;font-size:11px;padding:2px 6px;border-radius:var(--r1);border:1px solid var(--line);background:rgba(255,255,255,.7);color:var(--ink3)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.stat{padding:16px 20px;opacity:0;transform:scale(.97);animation:in .5s var(--ease) forwards}
+.stat .v{font-size:30px;font-weight:500;letter-spacing:-.02em;margin-top:8px}
+.stat .h{font-size:13px;color:var(--ink3);margin-top:4px}
+@keyframes in{to{opacity:1;transform:none}}
+.grid2{display:grid;grid-template-columns:1.6fr 1fr;gap:16px}
+.panel{padding:20px;opacity:0;transform:scale(.97);animation:in .5s var(--ease) forwards}
+.phead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}
+.bar{height:10px;border-radius:999px;background:rgba(27,42,65,.08);overflow:hidden;margin:12px 0 8px}
+.bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#6FA0FF,#2F6FEB);transition:width 1s var(--ease)}
+table{width:100%;border-collapse:collapse}
+th{font:500 12px "JetBrains Mono",monospace;color:var(--ink3);text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+td{padding:12px 8px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:background .15s}tbody tr:hover{background:rgba(255,255,255,.55)}
+.pill{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;border:0;cursor:pointer;font-family:inherit}
+.pill.paid{background:#DDF3E7;color:var(--green)}.pill.pending{background:#FCEBD2;color:var(--amber)}.pill.draft{background:#E9EDF3;color:var(--grey)}
+.icon-btn{width:32px;height:32px;border-radius:var(--r2);border:0;background:none;color:var(--ink3);cursor:pointer;display:inline-grid;place-items:center}
+.icon-btn:hover{background:rgba(255,255,255,.7);color:var(--ink)}
+.chart{display:flex;align-items:flex-end;gap:10px;height:150px;padding-top:8px}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.col i{width:100%;max-width:36px;border-radius:8px 8px 4px 4px;background:linear-gradient(180deg,#9DBDFF,#2F6FEB);height:0;transition:height .9s var(--ease)}
+.col.cur i{background:linear-gradient(180deg,#FFC9A8,#E8875A)}
+.hint{display:flex;gap:12px;padding:16px;border-radius:var(--r3);background:linear-gradient(135deg,rgba(255,255,255,.85),rgba(255,240,230,.75));border:1px solid rgba(255,255,255,.9)}
+.hint i{font-size:20px;color:var(--blue);margin-top:2px}
+.hint p{font-size:14px;line-height:1.5;color:var(--ink2)}
+.list{display:flex;flex-direction:column}
+.li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.li:last-child{border:0}.li .grow{flex:1;min-width:0}.li .t{font-weight:500}.li .s{font-size:13px;color:var(--ink3)}
+.avatar{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:13px;background:#E3ECF9;color:var(--ink)}
+.view{display:none}.view.on{display:flex;flex-direction:column;gap:16px}
+dialog{border:0;padding:0;background:transparent;margin:auto}
+dialog::backdrop{background:rgba(27,42,65,.25);backdrop-filter:blur(4px)}
+.dlg{width:min(440px,92vw);padding:24px;background:rgba(255,255,255,.92);border-radius:var(--r3);box-shadow:0 24px 60px rgba(27,42,65,.25)}
+.dlg form{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--ink2)}
+input,select{height:40px;border-radius:var(--r2);border:1px solid rgba(27,42,65,.15);padding:0 12px;font:inherit;color:var(--ink);background:#fff}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.row{display:flex;gap:12px}.row>*{flex:1}
+.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
+.shake{animation:shake .35s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;padding:10px 16px;border-radius:999px;background:var(--ink);color:#fff;font-size:14px;transition:all .3s var(--ease);pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.empty{padding:24px;text-align:center;color:var(--ink3);font-size:14px}
+@media (max-width:960px){.app{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;overflow-x:auto}.brand,.side-foot{display:none}.nav{width:auto;white-space:nowrap}.stats{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}
+@media (max-width:520px){h1{font-size:22px}header{flex-direction:column;align-items:flex-start}.hide-s{display:none}td,th{padding:10px 4px}}
+@media (prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}.stat,.panel{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="orb" aria-hidden="true"></div>
+<div class="app">
+  <aside class="card" aria-label="Main">
+    <div class="brand"><i class="ph-fill ph-compass"></i>Freelance Desk</div>
+    <button class="nav" data-view="overview" aria-current="true"><i class="ph ph-squares-four"></i>Overview<span class="dot"></span></button>
+    <button class="nav" data-view="invoices"><i class="ph ph-receipt"></i>Invoices<span class="dot"></span></button>
+    <button class="nav" data-view="clients"><i class="ph ph-users"></i>Clients<span class="dot"></span></button>
+    <button class="nav" data-view="expenses"><i class="ph ph-wallet"></i>Expenses<span class="dot"></span></button>
+    <button class="nav" data-view="settings"><i class="ph ph-sliders-horizontal"></i>Settings<span class="dot"></span></button>
+    <div class="side-foot">
+      <span class="live"><b></b>Saved on this device</span>
+      <span>New invoice <span class="kbd">N</span></span>
+    </div>
+  </aside>
+
+  <main>
+    <header class="card">
+      <div><h1 id="greet">December <span>at a glance</span></h1><p class="sub" id="today"></p></div>
+      <div style="display:flex;gap:8px">
+        <button class="btn ghost hide-s" id="exportBtn"><i class="ph ph-download-simple"></i>Backup</button>
+        <button class="btn" id="newInv"><i class="ph ph-plus"></i>New invoice</button>
+      </div>
+    </header>
+
+    <section class="view on" id="v-overview">
+      <div class="stats">
+        <div class="card stat" style="animation-delay:.02s"><span class="mono">paid this month</span><div class="v num" data-count="paidMonth">0</div><div class="h">Money already in your account</div></div>
+        <div class="card stat" style="animation-delay:.08s"><span class="mono">waiting</span><div class="v num" data-count="pending">0</div><div class="h" id="pendingH">Invoices sent, not paid yet</div></div>
+        <div class="card stat" style="animation-delay:.14s"><span class="mono">expenses this month</span><div class="v num" data-count="expMonth">0</div><div class="h">Tools, fees and costs</div></div>
+        <div class="card stat" style="animation-delay:.2s"><span class="mono">kept this month</span><div class="v num" data-count="net">0</div><div class="h">Paid minus expenses</div></div>
+      </div>
+      <div class="grid2">
+        <div class="card panel" style="animation-delay:.25s">
+          <div class="phead"><div><h2>Monthly goal</h2><p class="sub">How close this month's paid invoices are to your target</p></div><span class="mono num" id="goalPct">0%</span></div>
+          <div class="bar"><i id="goalBar"></i></div>
+          <p class="sub num" id="goalTxt"></p>
+          <div style="margin-top:24px"><h2>Last 6 months</h2><p class="sub">Paid income per month</p></div>
+          <div class="chart" id="chart"></div>
+        </div>
+        <div class="card panel" style="animation-delay:.32s;display:flex;flex-direction:column;gap:16px">
+          <div class="hint"><i class="ph-fill ph-sparkle"></i><p id="hintTxt"></p></div>
+          <div><h2>Follow up</h2><p class="sub">Unpaid invoices, oldest first</p></div>
+          <div class="list" id="follow"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="v-invoices">
+      <div class="card panel">
+        <div class="phead"><div><h2>Invoices</h2><p class="sub">Click a status to move it forward: draft, sent, paid</p></div></div>
+        <table><thead><tr><th>Client</th><th class="hide-s">Project</th><th>Due</th><th>Amount</th><th>Status</th><th></th></tr></thead><tbody id="invRows"></tbody></table>
+      </div>
+    </section>
+
+    <section class="view" id="v-clients">
+      <div class="card panel">
+        <div class="phead"><div><h2>Clients</h2><p class="sub">Who pays you, and how much over time</p></div><button class="btn ghost" id="newCli"><i class="ph ph-plus"></i>Add client</button></div>
+        <div class="list" id="cliList"></div>
+      </div>
+    </section>
+
+    <section class="view" id="v-expenses">
+      <div class="card panel">
+        <div class="phead"><div><h2>Expenses</h2><p class="sub">Everything you spend to do the work</p></div><button class="btn ghost" id="newExp"><i class="ph ph-plus"></i>Add expense</button></div>
+        <table><thead><tr><th>Date</th><th>What</th><th class="hide-s">Category</th><th>Amount</th><th></th></tr></thead><tbody id="expRows"></tbody></table>
+      </div>
+    </section>
+
+    <section class="view" id="v-settings">
+      <div class="card panel">
+        <div class="phead"><div><h2>Settings</h2><p class="sub">Your goal, currency and data</p></div></div>
+        <form id="setForm" style="display:flex;flex-direction:column;gap:12px;max-width:420px">
+          <label>Your name or studio<input name="name" required></label>
+          <div class="row"><label>Monthly goal<input name="goal" type="number" min="0" step="50" required></label>
+          <label>Currency<select name="cur"><option>EUR</option><option>USD</option><option>GBP</option></select></label></div>
+          <div class="actions" style="justify-content:flex-start;flex-wrap:wrap">
+            <button class="btn">Save</button>
+            <label class="btn ghost" style="flex-direction:row;cursor:pointer"><i class="ph ph-upload-simple"></i>Restore backup<input type="file" id="importFile" accept="application/json" hidden></label>
+            <button type="button" class="btn ghost" id="resetBtn"><i class="ph ph-eraser"></i>Start empty</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+</div>
+
+<dialog id="dlg"><div class="dlg"><h2 id="dlgTitle"></h2><form id="dlgForm" method="dialog"></form></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const KEY='freelance-desk-v1';
+const now=new Date(); const ym=d=>d.slice(0,7); const iso=d=>d.toISOString().slice(0,10);
+const addDays=(n,base=now)=>{const d=new Date(base);d.setDate(d.getDate()+n);return iso(d)};
+const monthsAgo=(m,day)=>{const d=new Date(now.getFullYear(),now.getMonth()-m,day);return iso(d)};
+function sample(){return{
+  settings:{name:'Lumo Studio',goal:3000,cur:'EUR'},
+  clients:[{id:1,name:'Harbor Coffee',email:'hello@harborcoffee.example'},{id:2,name:'Nordic Physio',email:'team@nordicphysio.example'},{id:3,name:'Pine & Pixel',email:'ops@pinepixel.example'},{id:4,name:'Atlas Running Club',email:'club@atlasrun.example'}],
+  invoices:[
+    {id:1,client:1,project:'Menu redesign',amount:850,due:monthsAgo(0,5),status:'paid',paidOn:monthsAgo(0,6)},
+    {id:2,client:2,project:'Booking page',amount:1200,due:monthsAgo(0,10),status:'paid',paidOn:monthsAgo(0,12)},
+    {id:3,client:3,project:'Product photos edit',amount:420,due:addDays(-9),status:'sent'},
+    {id:4,client:4,project:'Race poster set',amount:300,due:addDays(6),status:'sent'},
+    {id:5,client:1,project:'Instagram templates',amount:260,due:addDays(14),status:'draft'},
+    {id:6,client:2,project:'Landing page',amount:1500,due:monthsAgo(1,8),status:'paid',paidOn:monthsAgo(1,9)},
+    {id:7,client:3,project:'Logo refresh',amount:900,due:monthsAgo(1,20),status:'paid',paidOn:monthsAgo(1,22)},
+    {id:8,client:1,project:'Loyalty card',amount:640,due:monthsAgo(2,14),status:'paid',paidOn:monthsAgo(2,15)},
+    {id:9,client:4,project:'Club website',amount:1800,due:monthsAgo(3,3),status:'paid',paidOn:monthsAgo(3,4)},
+    {id:10,client:2,project:'Brochure',amount:700,due:monthsAgo(4,18),status:'paid',paidOn:monthsAgo(4,19)},
+    {id:11,client:3,project:'Shop banners',amount:1100,due:monthsAgo(5,11),status:'paid',paidOn:monthsAgo(5,12)}],
+  expenses:[{id:1,date:monthsAgo(0,2),what:'Design software',cat:'Tools',amount:24},{id:2,date:monthsAgo(0,3),what:'Domain renewal',cat:'Tools',amount:12},{id:3,date:monthsAgo(0,9),what:'Co-working day pass',cat:'Workspace',amount:15},{id:4,date:monthsAgo(1,4),what:'Stock photos',cat:'Assets',amount:29}]
+}}
+let S=JSON.parse(localStorage.getItem(KEY)||'null')||sample();
+const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+const $=s=>document.querySelector(s);
+const money=v=>new Intl.NumberFormat(undefined,{style:'currency',currency:S.settings.cur,maximumFractionDigits:0}).format(v);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cli=id=>S.clients.find(c=>c.id==id)||{name:'Unknown'};
+const nid=a=>a.reduce((m,x)=>Math.max(m,x.id),0)+1;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)}
+function countUp(el,to){if(reduce){el.textContent=money(to);return}const t0=performance.now(),from=0;const f=t=>{const p=Math.min(1,(t-t0)/700),e=1-Math.pow(1-p,3);el.textContent=money(from+(to-from)*e);if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function scramble(el){if(reduce)return;const txt=el.textContent,ch='abcdefghijklmnopqrstuvwxyz';let i=0;const iv=setInterval(()=>{el.textContent=txt.split('').map((c,k)=>k<i||c===' '?c:ch[Math.random()*26|0]).join('');if(++i>txt.length){clearInterval(iv);el.textContent=txt}},22)}
+
+function render(){
+  const m=ym(iso(now));
+  const paidMonth=S.invoices.filter(i=>i.status==='paid'&&ym(i.paidOn||i.due)===m).reduce((a,i)=>a+ +i.amount,0);
+  const pend=S.invoices.filter(i=>i.status==='sent');
+  const pending=pend.reduce((a,i)=>a+ +i.amount,0);
+  const expMonth=S.expenses.filter(e=>ym(e.date)===m).reduce((a,e)=>a+ +e.amount,0);
+  const vals={paidMonth,pending,expMonth,net:paidMonth-expMonth};
+  document.querySelectorAll('[data-count]').forEach(el=>countUp(el,vals[el.dataset.count]));
+  $('#pendingH').textContent=pend.length?`${pend.length} invoice${pend.length>1?'s':''} sent, not paid yet`:'Nothing waiting';
+  $('#greet').innerHTML=`${now.toLocaleString('en',{month:'long'})} <span>at a glance</span>`;
+  $('#today').textContent=`${esc(S.settings.name)} · ${now.toLocaleDateString('en',{weekday:'long',day:'numeric',month:'long'})}`;
+  const pct=S.settings.goal?Math.min(100,Math.round(paidMonth/S.settings.goal*100)):0;
+  $('#goalPct').textContent=pct+'%';requestAnimationFrame(()=>$('#goalBar').style.width=pct+'%');
+  const left=Math.max(0,S.settings.goal-paidMonth);
+  $('#goalTxt').textContent=left?`${money(paidMonth)} of ${money(S.settings.goal)}. ${money(left)} to go.`:`Goal reached: ${money(paidMonth)} of ${money(S.settings.goal)}.`;
+  // chart
+  const months=[...Array(6)].map((_,k)=>{const d=new Date(now.getFullYear(),now.getMonth()-5+k,1);return{key:iso(d).slice(0,7),label:d.toLocaleString('en',{month:'short'})}});
+  const tot=months.map(mm=>S.invoices.filter(i=>i.status==='paid'&&ym(i.paidOn||i.due)===mm.key).reduce((a,i)=>a+ +i.amount,0));
+  const max=Math.max(...tot,1);
+  $('#chart').innerHTML=months.map((mm,k)=>`<div class="col ${k===5?'cur':''}" title="${money(tot[k])}"><span class="mono num">${tot[k]?Math.round(tot[k]/100)/10+'k':'0'}</span><i data-h="${Math.max(4,tot[k]/max*100)}"></i><span class="mono">${mm.label.toLowerCase()}</span></div>`).join('');
+  requestAnimationFrame(()=>document.querySelectorAll('.col i').forEach(i=>i.style.height=i.dataset.h+'%'));
+  // hint
+  const overdue=pend.filter(i=>i.due<iso(now)).sort((a,b)=>a.due.localeCompare(b.due));
+  const avg=tot.slice(0,5).reduce((a,b)=>a+b,0)/5;
+  $('#hintTxt').textContent=overdue.length?`${cli(overdue[0].client).name} is ${Math.round((now-new Date(overdue[0].due))/864e5)} days late on ${money(overdue[0].amount)}. A short, friendly reminder today usually gets it paid this week.`
+    : left?`You need ${money(left)} more to hit your goal. Your average month over the last five was ${money(avg)}.`:`Goal reached. Anything paid from here is extra margin this month.`;
+  $('#follow').innerHTML=pend.length?pend.sort((a,b)=>a.due.localeCompare(b.due)).map(i=>{const late=i.due<iso(now);return`<div class="li"><div class="avatar">${esc(cli(i.client).name[0])}</div><div class="grow"><div class="t">${esc(cli(i.client).name)}</div><div class="s">${late?'Overdue since':'Due'} ${i.due}</div></div><span class="num">${money(i.amount)}</span><button class="icon-btn" title="Mark as paid" data-pay="${i.id}"><i class="ph ph-check-circle"></i></button></div>`}).join(''):'<div class="empty">Every sent invoice is paid.</div>';
+  // invoices
+  const order={draft:0,sent:1,paid:2};
+  $('#invRows').innerHTML=[...S.invoices].sort((a,b)=>order[a.status]-order[b.status]||b.due.localeCompare(a.due)).map(i=>`<tr><td>${esc(cli(i.client).name)}</td><td class="hide-s">${esc(i.project)}</td><td class="num">${i.due}</td><td class="num">${money(i.amount)}</td><td><button class="pill ${i.status==='sent'?'pending':i.status}" data-cycle="${i.id}">${i.status==='sent'?'waiting':i.status}</button></td><td><button class="icon-btn" title="Delete" data-delinv="${i.id}"><i class="ph ph-trash"></i></button></td></tr>`).join('')||'<tr><td colspan="6" class="empty">No invoices yet. Press N to add one.</td></tr>';
+  $('#cliList').innerHTML=S.clients.map(c=>{const t=S.invoices.filter(i=>i.client==c.id&&i.status==='paid').reduce((a,i)=>a+ +i.amount,0);const n=S.invoices.filter(i=>i.client==c.id).length;return`<div class="li"><div class="avatar">${esc(c.name[0])}</div><div class="grow"><div class="t">${esc(c.name)}</div><div class="s">${esc(c.email||'')} · ${n} invoice${n==1?'':'s'}</div></div><span class="num">${money(t)}</span></div>`}).join('')||'<div class="empty">Add your first client.</div>';
+  $('#expRows').innerHTML=[...S.expenses].sort((a,b)=>b.date.localeCompare(a.date)).map(e=>`<tr><td class="num">${e.date}</td><td>${esc(e.what)}</td><td class="hide-s">${esc(e.cat)}</td><td class="num">${money(e.amount)}</td><td><button class="icon-btn" title="Delete" data-delexp="${e.id}"><i class="ph ph-trash"></i></button></td></tr>`).join('')||'<tr><td colspan="5" class="empty">No expenses yet.</td></tr>';
+  const f=$('#setForm');f.name.value=S.settings.name;f.goal.value=S.settings.goal;f.cur.value=S.settings.cur;
+}
+
+function show(v){document.querySelectorAll('.nav').forEach(n=>n.setAttribute('aria-current',n.dataset.view===v));document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('#v-'+v+' .mono').forEach(scramble)}
+document.querySelectorAll('.nav').forEach(n=>n.onclick=()=>show(n.dataset.view));
+
+function openDlg(title,fields,onSave){
+  $('#dlgTitle').textContent=title;
+  $('#dlgForm').innerHTML=fields+`<div class="actions"><button type="button" class="btn ghost" id="cancel">Cancel</button><button class="btn" value="ok">Save</button></div>`;
+  const d=$('#dlg');d.showModal();$('#cancel').onclick=()=>d.close();
+  $('#dlgForm').onsubmit=e=>{const fd=Object.fromEntries(new FormData(e.target));if(onSave(fd)===false){e.preventDefault();const b=$('.dlg');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')}else{save();render()}};
+}
+function newInvoice(){
+  if(!S.clients.length){toast('Add a client first');show('clients');return}
+  openDlg('New invoice',`<label>Client<select name="client">${S.clients.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select></label><label>Project<input name="project" required placeholder="Website refresh"></label><div class="row"><label>Amount<input name="amount" type="number" min="1" step="any" required></label><label>Due<input name="due" type="date" value="${addDays(14)}" required></label></div><label>Status<select name="status"><option value="draft">Draft</option><option value="sent">Sent, waiting</option><option value="paid">Paid</option></select></label>`,
+  fd=>{if(+fd.amount<=0)return false;S.invoices.push({id:nid(S.invoices),client:+fd.client,project:fd.project,amount:+fd.amount,due:fd.due,status:fd.status,paidOn:fd.status==='paid'?iso(now):undefined});toast('Invoice added')});
+}
+$('#newInv').onclick=newInvoice;
+$('#newCli').onclick=()=>openDlg('Add client',`<label>Name<input name="name" required></label><label>Email<input name="email" type="email"></label>`,fd=>{S.clients.push({id:nid(S.clients),name:fd.name.trim(),email:fd.email});toast('Client added')});
+$('#newExp').onclick=()=>openDlg('Add expense',`<label>What<input name="what" required placeholder="Software subscription"></label><div class="row"><label>Amount<input name="amount" type="number" min="0" step="any" required></label><label>Date<input name="date" type="date" value="${iso(now)}" required></label></div><label>Category<select name="cat"><option>Tools</option><option>Workspace</option><option>Assets</option><option>Travel</option><option>Other</option></select></label>`,fd=>{S.expenses.push({id:nid(S.expenses),what:fd.what,amount:+fd.amount,date:fd.date,cat:fd.cat});toast('Expense added')});
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.cycle){const i=S.invoices.find(x=>x.id==t.dataset.cycle);i.status={draft:'sent',sent:'paid',paid:'draft'}[i.status];i.paidOn=i.status==='paid'?iso(now):undefined;save();render();toast(i.status==='paid'?'Marked as paid':'Status updated')}
+  if(t.dataset.pay){const i=S.invoices.find(x=>x.id==t.dataset.pay);i.status='paid';i.paidOn=iso(now);save();render();toast('Marked as paid')}
+  if(t.dataset.delinv){S.invoices=S.invoices.filter(x=>x.id!=t.dataset.delinv);save();render();toast('Invoice deleted')}
+  if(t.dataset.delexp){S.expenses=S.expenses.filter(x=>x.id!=t.dataset.delexp);save();render();toast('Expense deleted')}
+});
+$('#setForm').onsubmit=e=>{e.preventDefault();const f=e.target;S.settings={name:f.name.value.trim(),goal:+f.goal.value,cur:f.cur.value};save();render();toast('Settings saved')};
+$('#resetBtn').onclick=()=>{S={settings:{...S.settings},clients:[],invoices:[],expenses:[]};save();render();toast('Sample data removed')};
+$('#exportBtn').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}));a.download=`freelance-desk-backup-${iso(now)}.json`;a.click();toast('Backup downloaded')};
+$('#importFile').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());if(!d.invoices||!d.clients)throw 0;S=d;save();render();toast('Backup restored')}catch{toast('That file is not a Freelance Desk backup')}};
+document.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='n'&&!e.metaKey&&!e.ctrlKey&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)&&!$('#dlg').open){e.preventDefault();newInvoice()}});
+render();
+</script>
+</body>
+</html>
